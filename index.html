@@ -118,7 +118,7 @@ nav{display:flex;gap:10px;align-items:center;justify-content:space-between;paddi
       <label>Profesora<input name="prof" placeholder="Catherine"></label>
       <label>Curso escolar<input name="curso" placeholder="2033 / 2034"></label>
       <label>Diseño<select name="compacto"><option value="no">Emblema del curso</option><option value="si">Compacto</option></select></label>
-      <label>Color del diálogo<input type="color" name="voz" value="#923526"></label>
+      <label>Color del diálogo<input type="color" name="voz" value="#669933"></label>
     </div>
   </fieldset>
   <fieldset>
@@ -186,7 +186,7 @@ nav{display:flex;gap:10px;align-items:center;justify-content:space-between;paddi
 const base = {
   prof: 'Catherine', curso: '2033 / 2034', clase: 'Clase 01', turno: 'Turno I',
   titulo: '', fecha: '', hora: '', lugar: 'Aula de Estudios Muggles',
-  cuerpo: '', instrucciones: '', plazo: '', voz: '#923526', compacto: false
+  cuerpo: '', instrucciones: '', plazo: '', voz: '#669933', compacto: false
 };
 
 const ejemplo = {
@@ -293,7 +293,7 @@ function componer(d) {
     ):'';
   const interior=bloque(`background:${papel};padding:${d.compacto?'19':'26'}px 7% 26px;color:#312e27`,
     (orden||datos||d.titulo.trim()?titulo:'')+
-    (d.cuerpo.trim()?bloque(`font:normal 17px/1.58 ${serif};text-align:left;color:#302f2a`,narrativa(d.cuerpo,/^#[a-f0-9]{6}$/i.test(d.voz) ? d.voz : rojo)):'')+
+    (d.cuerpo.trim()?bloque(`font:normal 17px/1.58 ${serif};text-align:left;color:#302f2a`,narrativa(d.cuerpo,/^#[a-f0-9]{6}$/i.test(d.voz) ? d.voz : base.voz)):'')+
     off
   );
   return bloque(`box-sizing:border-box;container-type:inline-size;width:100%;max-width:555px;margin:12px auto;padding:0;background:${papel};border:1px solid #95733f;color:#312e27;overflow-wrap:anywhere;white-space:normal;text-align:left;font:normal 16px/1.5 ${serif};letter-spacing:normal;text-transform:none`,
@@ -307,13 +307,17 @@ const nueva={...base};
 const clave='catherine-estudios-muggles-curso-v2';
 let disponible=true;
 function recuperar(){
-  const vacio={muestra:{...ejemplo},borrador:{...nueva},abierta:'borrador'};
+  const vacio={vozInicial:base.voz,muestra:{...ejemplo},borrador:{...nueva},abierta:'borrador'};
   try{
     const datos=JSON.parse(localStorage.getItem(clave));
     if(!datos)return vacio;
     if(datos.abierta==='muestra')vacio.abierta='muestra';
-    for(const modo of ['muestra','borrador'])for(const [k,v] of Object.entries(base)){
-      if(typeof datos[modo]?.[k]===typeof v)vacio[modo][k]=datos[modo][k];
+    for(const modo of ['muestra','borrador']){
+      for(const [k,v] of Object.entries(base)){
+        if(typeof datos[modo]?.[k]===typeof v)vacio[modo][k]=datos[modo][k];
+      }
+      // Solo los borradores anteriores al cambio heredaron este rojo por defecto.
+      if(!datos.vozInicial && vacio[modo].voz==='#923526')vacio[modo].voz=base.voz;
     }
   }catch{disponible=false;}
   return vacio;
