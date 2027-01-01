@@ -135,7 +135,7 @@ nav{display:flex;gap:10px;align-items:center;justify-content:space-between;paddi
   <fieldset>
     <legend class="mini">En el aula</legend>
     <label>Narración<textarea name="cuerpo" rows="9" placeholder="Escribe aquí la escena de Catherine…" aria-describedby="ayuda"></textarea></label>
-    <div class="ayuda" id="ayuda">Deja una línea vacía entre párrafos. Empieza una línea con — para destacar un diálogo. Usa *cursiva* y **negrita**.</div>
+    <div class="ayuda" id="ayuda"><span id="guiaTexto" hidden>Sustituye el «Lorem ipsum» por la narración de tu clase. </span>Deja una línea vacía entre párrafos. Empieza una línea con — para destacar un diálogo. Usa *cursiva* y **negrita**.</div>
   </fieldset>
   <fieldset>
     <legend class="mini">Fuera de rol</legend>
@@ -186,7 +186,8 @@ nav{display:flex;gap:10px;align-items:center;justify-content:space-between;paddi
 const base = {
   prof: 'Catherine', curso: '2033 / 2034', clase: 'Clase 01', turno: 'Turno I',
   titulo: '', fecha: '', hora: '', lugar: 'Aula de Estudios Muggles',
-  cuerpo: '', instrucciones: '', plazo: '', voz: '#923526', compacto: false
+  cuerpo: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.',
+  instrucciones: '', plazo: '', voz: '#923526', compacto: false
 };
 
 const ejemplo = {
@@ -204,7 +205,6 @@ Tras ella, en la pizarra, se leía *«¿Y si…?»*.
 const plantilla = {
   ...base,
   titulo: 'Título de la clase', fecha: 'Fecha de rol', hora: 'Hora', lugar: 'Lugar',
-  cuerpo: 'Narración de Catherine.\n\n—Diálogo de Catherine.\n\nContinuación de la escena.',
   instrucciones: 'Indicaciones para el turno y tiradas, si las hay.',
   plazo: 'Fecha y hora'
 };
@@ -332,6 +332,7 @@ function guardar(){
 }
 function pintar(){
   const datos=hojas[hojas.abierta];
+  el('guiaTexto').hidden=datos.cuerpo!==base.cuerpo;
   const html=componer(datos);
   el('papel').innerHTML=html;
   el('codigo').value=html;
@@ -352,6 +353,9 @@ function mostrar(modo){
 }
 for(const modo of ['muestra','borrador'])el(modo).onclick=()=>{mostrar(modo);guardar();};
 form.onsubmit=e=>e.preventDefault();
+form.elements.namedItem('cuerpo').addEventListener('focus',({target})=>{
+  if(target.value===base.cuerpo)target.select();
+});
 form.oninput=({target:t})=>{
   if(!Object.hasOwn(base,t.name))return;
   hojas[hojas.abierta][t.name]=t.name==='compacto'?t.value==='si':t.value;
