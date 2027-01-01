@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 128 128">
+  <title>Llave del despacho de Catherine</title>
+  <defs>
+    <radialGradient id="tinta" cx=".35" cy=".2" r=".82">
+      <stop stop-color="#394472"/><stop offset="1" stop-color="#141630"/>
+    </radialGradient>
+    <linearGradient id="oro" x1="0" y1="0" x2="1" y2=".6">
+      <stop stop-color="#c58640"/><stop offset=".24" stop-color="#ffe4a3"/>
+      <stop offset=".57" stop-color="#ffd07a"/><stop offset=".83" stop-color="#fff0b8"/>
+      <stop offset="1" stop-color="#d89647"/>
+    </linearGradient>
+  </defs>
+  <circle cx="64" cy="64" r="63.5" fill="url(#tinta)"/>
+  <circle cx="64" cy="64" r="58.2" fill="none" stroke="#eac17d" stroke-width="3"/>
+  <g transform="rotate(45 64 64)" fill="url(#oro)" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M58 50H70V86H85V95H78V101H85V110H61Q58 110 58 107Z" stroke="#6d411e" stroke-width="2"/>
+    <path d="M61 68V105" stroke="#ffedb4" stroke-width="2.4" fill="none"/>
+    <circle cx="64" cy="36" r="22.5" stroke="#73401e" stroke-width="1.4"/>
+    <circle cx="64" cy="36" r="14" fill="#222546" stroke="#b17439" stroke-width="1.6"/>
+    <path d="M45 37A19 19 0 0 1 62 17" stroke="#fff5c3" stroke-width="2" fill="none"/>
+    <rect x="53.5" y="56" width="21" height="7.5" rx="3.5" stroke="#885128" stroke-width="1.2"/>
+    <path transform="rotate(-45 64 36)" fill="#ffe195" d="M64 25Q65 34 74 36Q65 38 64 47Q63 38 54 36Q63 34 64 25Z"/>
+  </g>
+  <path fill="#fce2a2" d="M37 28Q38 40 49 41Q38 42 37 54Q36 42 25 41Q36 40 37 28Z M91 75Q92 85 101 86Q92 87 91 97Q90 87 81 86Q90 85 91 75Z"/>
+  <g fill="#eaba72"><circle cx="48" cy="27" r="2"/><circle cx="24" cy="60" r="2"/><circle cx="103" cy="75" r="1.9"/><circle cx="75" cy="102" r="1.9"/></g>
+</svg>

@@ -1,0 +1,395 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#143d3b">
+<meta name="description" content="Prepara una escena en el despacho de Catherine y copia el HTML para el foro.">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex,nofollow">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="32x32" href="./llave-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="./llave-192.png">
+<link rel="icon" type="image/svg+xml" sizes="any" href="./llave.svg">
+<link rel="apple-touch-icon" sizes="180x180" href="./llave-180.png">
+<meta name="apple-mobile-web-app-title" content="Despacho">
+<meta name="mobile-web-app-capable" content="yes">
+<title>Despacho de Catherine · Estudios Muggles</title>
+<style>
+:root{color-scheme:light;--tinta:#143d3b;--acento:#923526;--papel:#fffdf6;--linea:#d9d4c6;--gris:#615f54}
+body{margin:0;color:var(--tinta);font:15px/1.5 Arial,sans-serif;background:#efece3}
+header,form,nav,form *,header *,nav *{box-sizing:border-box}
+header{background:var(--papel);border-bottom:1px solid var(--linea);position:sticky;top:0;z-index:3}
+.barra{max-width:1270px;display:flex;align-items:center;gap:14px;padding:17px 30px;margin:auto}
+.sello{width:44px;height:44px}
+h1,h2,.marca{font-family:Georgia,'Times New Roman',serif;font-weight:normal;margin:0;letter-spacing:-.7px;line-height:1.13}
+h1{font-size:26px}
+.marca{font-size:24px}
+.cab{margin-right:auto;display:flex;align-items:center;gap:20px}
+.mini{font:700 11px/1.5 'Courier New',monospace;text-transform:uppercase;letter-spacing:1.6px}
+.cab .mini{color:var(--acento)}
+button,select,input,textarea{font:inherit;color:inherit}
+button,summary,select{cursor:pointer}
+button{color:var(--tinta);background:var(--papel);font:600 14px/1.4 Arial,sans-serif;border:1px solid #bbb8a9;border-radius:5px;padding:10px 16px}
+button:hover,button[aria-pressed=true]{background:#e6eee6}
+button.principal{border-color:var(--tinta);background:var(--tinta);color:white}
+button.principal:hover{background:#235451}
+button:active{transform:translateY(1px)}
+:is(button,input,textarea,select,summary):focus-visible{outline:2px solid #238480;outline-offset:3px}
+main{max-width:1210px;margin:0 auto;padding:24px 30px 38px;display:grid;grid-template-columns:minmax(0, .88fr) minmax(0,1.12fr);gap:30px}
+form{min-width:0;background:var(--papel);border:1px solid var(--linea);padding:24px 26px;border-radius:6px}
+.fila,.controles{display:flex;gap:10px;justify-content:space-between;align-items:center;flex-wrap:wrap}
+.controles{gap:4px}
+.controles button{padding:5px 10px;font-size:13px;border-color:transparent;background:none}
+.controles button[aria-pressed=true]{background:#e1e9e1;color:#123631}
+.controles button:hover{border-color:#ccc7bc}
+p{margin:8px 0 0}
+.nota,.ayuda{font-size:13px;color:var(--gris);line-height:1.5}
+.ayuda{margin:8px 0 0}
+#cuerpo{margin-top:8px}
+#colorear{padding:6px 10px;font-size:13px;border-color:#c1cebf;background:#eef3eb}
+#colorear:hover{background:#e1e9e1}
+#colorear::before{content:"";display:inline-block;width:10px;height:10px;margin-right:6px;border-radius:50%;background:var(--voz);box-shadow:0 0 0 1px #0002}
+.grupo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 16px}
+.grupo>*{min-width:0}
+.ancho{grid-column:1/-1}
+fieldset{border:0;border-top:1px solid var(--linea);min-width:0;padding:13px 0 0;margin:20px 0 0}
+legend{color:var(--acento);padding:0 12px 0 0}
+label{display:block;font:600 13px/1.4 Arial,sans-serif}
+input,textarea,select{width:100%;margin:4px 0 0;border-radius:4px;border:1px solid #c9c6ba;background:#fffefa;padding:9px 10px;font:400 15px/1.4 Arial,sans-serif;display:block}
+textarea{resize:vertical;font:17px/1.5 Georgia,serif;min-height:80px;color:#262c29}
+input[type=color]{height:41px;padding:4px;cursor:pointer}
+select{height:41px;padding:6px}
+details{margin-top:16px;border-top:1px solid var(--linea);padding:12px 0 0}
+details[open] summary{margin-bottom:10px}
+summary{font-weight:bold;font-size:14px}
+ol{font-size:14px;margin:5px 0;padding-left:22px}
+li{padding-bottom:5px}
+#codigo{font:13px/1.45 'Courier New',monospace;overflow-wrap:anywhere;white-space:pre-wrap;word-break:break-all}
+#estado{font-size:12px;color:var(--gris);margin-top:14px}
+#vista{min-width:0}
+nav{display:flex;gap:10px;align-items:center;justify-content:space-between;padding:1px 4px 9px;min-height:32px}
+#papel{padding:10px 20px;min-height:260px;overflow:auto;max-height:calc(100dvh - 180px);background:#253333;border-radius:6px;scrollbar-color:#8f9a8d #253333}
+#papel>div{box-shadow:0 6px 18px #0003}
+#papel.estrecho>div{max-width:320px!important}
+#vista{position:sticky;top:105px;align-self:start}
+#aviso{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);z-index:4;border-radius:6px;box-shadow:0 4px 15px #0003;background:var(--tinta);color:white;width:max-content;max-width:80vw;padding:12px 18px;text-align:center}
+#aviso:empty{display:none}
+#ir,#volver{display:none}
+#plantillas{margin-top:16px;padding-top:13px;border-top:1px solid var(--linea)}
+#plantillas button,#volver,#ir{font-size:13px;padding:6px 10px}
+@media(max-width:930px){
+  main{padding:16px;gap:16px;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr)}
+  .barra{padding:13px 16px}
+  form{padding:18px}
+  #papel{padding:6px 10px}
+}
+@media(max-width:750px){
+  main{display:block;max-width:620px;margin:auto;padding:12px}
+  #vista{position:static;margin-top:20px;scroll-margin-top:135px}
+  #papel{max-height:none;padding:2px 6px}
+  #ir,#volver{display:inline}
+  .sello,nav .controles{display:none}
+  .barra{flex-wrap:wrap;gap:8px;padding:12px}
+  .cab{width:100%;display:flex;align-items:center;justify-content:space-between;gap:6px}
+  .cab .mini{font-size:10px}
+  h1{font-size:22px}
+  button,#ir{font-size:13px;padding:8px 9px;flex:auto}
+  form{padding:18px 14px;scroll-margin-top:135px}
+  input,select{font-size:16px}
+  .grupo{column-gap:10px}
+  #papel.estrecho>div{max-width:555px!important}
+  nav{padding:0 0 8px}
+}
+@media(max-width:420px){.cab .mini{display:none}.barra{gap:5px}.grupo{grid-template-columns:minmax(0,1fr)}.fila{gap:8px}#papel{background:transparent;padding:0}#papel>div{box-shadow:none}}
+#papel{min-height:0}#largo{font:12px Arial,sans-serif;color:var(--gris);letter-spacing:normal}
+#vista .mini{font-size:11px} #papel:empty{display:none}
+#campos .grupo{grid-template-columns:minmax(0,1fr) 9em}
+#campos [hidden]{display:none}
+#instalar{display:inline-flex;align-items:center;justify-content:center;gap:6px;flex:none;font-size:13px;border:1px solid #b5c6b8;background:#eef3eb;padding:8px 11px}
+#instalar:hover{background:#e1e9e1}
+#instalar[hidden]{display:none}
+#opciones{width:min(360px,calc(100% - 72px));border:1px solid var(--linea);border-radius:8px;padding:22px;background:var(--papel);color:var(--tinta)}
+#opciones::backdrop{background:#0b252699}
+#opciones form{border:0;padding:0;text-align:right;margin:16px 0 0}
+#opciones h2{margin-bottom:14px}
+@media(max-width:385px){.cab h1{font-size:20px}#instalar{padding:7px 8px;gap:4px}}
+@media(display-mode:standalone){#instalar{display:none}}
+@media(max-width:930px){#campos .grupo{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:540px){.cab .mini{display:none}#ir,#descargar,#copiar{padding-inline:6px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="barra">
+    <img class="sello" src="./llave-192.png" alt="">
+    <div class="cab">
+      <div><div class="mini">Estudios Muggles</div><h1>Despacho de <i>Catherine</i></h1></div>
+      <button id="instalar" type="button" aria-label="Instalar el despacho" hidden>
+        <svg aria-hidden="true" width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M10 2v10m-4-4 4 4 4-4M3 13v4h14v-4"/></svg>Instalar
+      </button>
+    </div>
+    <button id="ir">Ver tablilla</button>
+    <button id="descargar" title="Guardar el código como archivo de texto">Guardar .txt</button>
+    <button class="principal" id="copiar">Copiar HTML</button>
+  </div>
+</header>
+<dialog id="opciones" aria-labelledby="tituloInstalacion">
+  <h2 id="tituloInstalacion">Guardar el despacho</h2>
+  <p id="pasos">En Brave, abre el menú <b>⋮</b> y pulsa <b>Instalar aplicación</b> o <b>Añadir a la pantalla de inicio</b>.</p>
+  <p id="atajo">Si solo aparece <b>Crear acceso directo</b>, elige esa opción y llámalo «Despacho».</p>
+  <form method="dialog"><button class="principal">Entendido</button></form>
+</dialog>
+<main>
+<form id="campos" autocomplete="off">
+  <div class="fila"><h2 class="marca">Tu tablilla</h2><span id="largo"></span></div>
+  <noscript>Activa JavaScript para usar el editor del despacho.</noscript>
+  <fieldset>
+    <legend class="mini">Diseño</legend>
+    <div class="grupo">
+      <label>Presentación<select name="modo">
+        <option value="titulo">Título sobre el papel</option>
+        <option value="sin">Solo narración</option>
+        <option value="verde">Franja verde compacta</option>
+      </select></label>
+      <label>Color del diálogo<input name="voz" type="color" value="#669933"></label>
+      <label class="ancho" id="etiquetaTitulo">Título<input name="titulo" placeholder="Opcional"></label>
+      <label class="ancho" id="etiquetaMateria">Asignatura<input name="materia" placeholder="Opcional"></label>
+    </div>
+  </fieldset>
+  <fieldset>
+    <legend class="mini">Mensaje</legend>
+    <div class="fila">
+      <label for="cuerpo">Narración</label>
+      <button type="button" id="colorear" aria-controls="cuerpo">Colorear selección</button>
+    </div>
+    <textarea id="cuerpo" name="cuerpo" rows="9" placeholder="Escribe aquí la descripción del despacho o tu respuesta…" aria-describedby="ayuda"></textarea>
+    <div class="ayuda" id="ayuda">La segunda raya devuelve el texto al color de la narración.<br>
+      <b>—Adelante</b> —dijo Catherine.<br>
+      También puedes seleccionar una frase y pulsar «Colorear selección». Las marcas == desaparecen al copiar.<br>
+      Separa los párrafos con una línea vacía. Usa *cursiva* y **negrita**.</div>
+  </fieldset>
+  <p id="estado" role="status"></p>
+  <details>
+    <summary>Cómo usarla en Foroactivo</summary>
+    <p>Escribe tu mensaje y pulsa <b>Copiar HTML</b>. Pégalo en el editor del foro en modo de código con HTML activado y pulsa <b>Previsualizar</b>. Si prefieres guardarlo, pulsa <b>Guardar .txt</b>.</p>
+    <p>Para responder sin repetir el título, elige <b>Solo narración</b>. El cambio conserva el título para cuando quieras volver a usarlo.</p>
+  </details>
+  <details id="manual">
+    <summary>Ver el HTML para copiar a mano</summary>
+    <textarea id="codigo" readonly rows="6" aria-label="HTML de la tablilla"></textarea>
+  </details>
+</form>
+<section id="vista" aria-label="Vista previa de la tablilla">
+  <nav>
+    <span class="mini">Vista previa</span>
+    <button type="button" id="volver">Volver a editar</button>
+    <div class="controles">
+      <button id="normal" aria-pressed="true">Foro</button>
+      <button id="movil" aria-pressed="false">Móvil</button>
+    </div>
+  </nav>
+  <div id="papel" tabindex="0" aria-label="Contenido del mensaje"></div>
+</section>
+</main>
+<div id="aviso" role="status" aria-live="polite"></div>
+<script>
+'use strict';
+function escapar(texto) {
+  return String(texto).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+}
+const serif = "Georgia,'Times New Roman',serif";
+const mono = "'Courier New',monospace";
+const verde = '#113d3d', oro = '#e6bf78', rojo = '#923526', papel = '#faf3df';
+const bloque = (css, html) => `<div style="${css}">${html}</div>`;
+const tramo = (css, html) => `<span style="${css}">${html}</span>`;
+const fino = (px, color, espacio=1.5) => `font:bold ${px}px/1.5 ${mono};text-transform:uppercase;letter-spacing:${espacio}px;color:${color}`;
+const campo = s => escapar(s.trim().replace(/[\r\n]+/g,' '));
+const ornamento = (css,html='') => `<div aria-hidden="true" style="${css}">${html}</div>`;
+const filete = (color) => ornamento(`margin:0 auto;width:48%;max-width:175px;background:linear-gradient(90deg,transparent,${color} 33%,transparent 33% 67%,${color} 67%,transparent) center/100% 1px no-repeat;font:16px/18px Georgia,serif;text-align:center;color:${color}`,'✦');
+
+function dialogos(linea, voz) {
+  // Las marcas manuales tienen prioridad solo en la línea que las contiene.
+  const marcados=linea.split(/==(.+?)==/g);
+  const automatico=marcados.length===1;
+  const partes=automatico ? linea.split('—') : marcados;
+  return partes.map((texto,i)=>{
+    if(automatico && i)texto='—'+texto;
+    if(i%2===0)return texto;
+    // Colorea solo el texto, incluso si una cursiva o negrita cruza una raya.
+    return texto.split(/(<\/?(?:strong|em)>)/).map((parte,j)=>
+      j%2 || !parte.trim() ? parte : tramo(`color:${voz};font-weight:bold`,parte)
+    ).join('');
+  }).join('');
+}
+
+function narrativa(s, voz) {
+  // El formato se aplica después de escapar las etiquetas que se hayan pegado.
+  return s.trim().replace(/\r\n?/g, '\n').split(/\n[ \t]*\n+/).map((p,i)=>{
+    const lineas=p.split('\n').map(linea=>{
+      const t=escapar(linea.trim())
+        .replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>')
+        .replace(/\*([^*]+)\*/g,'<em>$1</em>');
+      return voz ? dialogos(t,voz) : t;
+    }).join('<br>');
+    return bloque(`margin:${i?'0.85em':'0'} 0 0;padding:0`,lineas);
+  }).join('');
+}
+const inicial={titulo:'Despacho de Catherine',materia:'Estudios Muggles',modo:'titulo',voz:'#669933',cuerpo:''};
+function componer(d) {
+  const tema=campo(d.materia), nombre=campo(d.titulo);
+  const conTitulo=d.modo!=='sin' && (tema || nombre);
+  const banda=conTitulo && d.modo==='verde';
+  const raya=lado=>ornamento('height:6px;border-'+lado+':2px solid #c7a361;background:'+verde);
+  const rotulo=banda?bloque('padding:9px;background:radial-gradient(ellipse at 50% 30%,#225652,transparent 78%),#113d3d;text-align:center;color:#faf3df',
+    bloque('border:1px solid #b5975d;padding:15px 3% 16px',
+      (nombre?bloque('font:normal clamp(25px,7.2cqw,33px)/1.12 '+serif+';letter-spacing:-.9px;color:'+papel,
+        nombre.replace(/Catherine$/,tramo('font-style:italic;color:#f6cf89','Catherine'))):'')+
+      (tema?bloque(fino(12,'#fcdfab',2)+';margin-top:7px',tema):''))
+  )+ornamento('height:3px;background:linear-gradient(90deg,#ae7943,#f3d485,#ae7943)'):raya('bottom');
+  const titulo=conTitulo&&!banda?bloque('text-align:center;margin:0 0 17px',
+    (tema?bloque(fino(12,rojo,2)+';margin-bottom:6px',tema):'')+
+    (nombre?bloque('margin:0 0 10px;font:normal 32px/1.12 '+serif+';font-size:clamp(23px,7.6cqw,32px);letter-spacing:-.7px;color:'+verde,nombre):'')+
+    filete('#ab7c42')
+  ):'';
+  const voz=/^#[a-f0-9]{6}$/i.test(d.voz)?d.voz:inicial.voz;
+  const cuerpo=d.cuerpo.trim()?bloque('font:normal 17px/1.58 '+serif+';text-align:left;color:#302f2a',narrativa(d.cuerpo,voz)):'';
+  return bloque('box-sizing:border-box;container-type:inline-size;width:100%;max-width:555px;margin:12px auto;padding:0;background:'+papel+';border:1px solid #95733f;color:#312e27;overflow-wrap:anywhere;white-space:normal;text-align:left;font:normal 16px/1.5 '+serif+';letter-spacing:normal;text-transform:none',
+    rotulo+bloque('padding:22px 7% 26px;background:'+papel,titulo+cuerpo)+raya('top')
+  );
+}
+
+
+const el=id=>document.getElementById(id);
+const instalar=el('instalar'), opciones=el('opciones');
+let solicitud;
+const enAplicacion=()=>matchMedia('(display-mode: standalone)').matches || navigator.standalone===true;
+instalar.hidden=enAplicacion();
+window.addEventListener('beforeinstallprompt',evento=>{
+  evento.preventDefault();
+  solicitud=evento;
+  instalar.hidden=enAplicacion();
+});
+window.addEventListener('appinstalled',()=>{
+  solicitud=null;
+  instalar.hidden=true;
+  opciones.close();
+  aviso('Despacho instalado.');
+});
+instalar.onclick=async()=>{
+  if(solicitud){
+    const evento=solicitud;
+    solicitud=null;
+    try{
+      await evento.prompt();
+      const resultado=await evento.userChoice;
+      if(resultado.outcome==='accepted')instalar.hidden=true;
+      return;
+    }catch{ /* El menú del navegador sigue disponible. */ }
+  }
+  if(/iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform==='MacIntel' && navigator.maxTouchPoints>1)){
+    el('pasos').textContent='Abre esta página en Safari, pulsa Compartir y elige «Añadir a pantalla de inicio».';
+    el('atajo').hidden=true;
+  }else if(!/Android/i.test(navigator.userAgent)){
+    el('pasos').textContent='En Brave, abre el menú del navegador y busca «Instalar Despacho de Catherine» o el icono de instalación de la barra de direcciones.';
+  }
+  opciones.showModal();
+};
+
+if('serviceWorker' in navigator){
+  navigator.serviceWorker.register('./sw.js',{scope:'./',updateViaCache:'none'}).catch(()=>{
+    aviso('El editor funciona, pero no se ha podido preparar para usarlo sin conexión.');
+  });
+}
+const form=el('campos');
+const clave='catherine-despacho-v1';
+const datos={...inicial};
+let disponible=true;
+try{
+  const previo=JSON.parse(localStorage.getItem(clave));
+  for (const k of Object.keys(inicial))if(typeof previo?.[k]==='string')datos[k]=previo[k];
+}catch{disponible=false;}
+for(const k of Object.keys(inicial))form.elements.namedItem(k).value=datos[k];
+function pintar(){
+  const ocultar=datos.modo==='sin';
+  el('etiquetaTitulo').hidden=el('etiquetaMateria').hidden=ocultar;
+  el('colorear').style.setProperty('--voz',form.elements.namedItem('voz').value);
+  const html=componer(datos);
+  el('codigo').value=html;
+  el('largo').textContent=html.length.toLocaleString('es-ES')+' caracteres';
+  el('papel').innerHTML=datos.cuerpo.trim()?html:componer({...datos,cuerpo:'*Aquí aparecerá tu texto…*'});
+  el('estado').textContent=disponible?'El borrador del despacho se guarda en este navegador.':'Usa «Guardar .txt» para conservar el mensaje en tu dispositivo.';
+}
+form.onsubmit=e=>e.preventDefault();
+form.oninput=({target:t})=>{
+  if(!Object.hasOwn(inicial,t.name))return;
+  datos[t.name]=t.value;
+  try{localStorage.setItem(clave,JSON.stringify(datos));disponible=true;}catch{disponible=false;}
+  pintar();
+};
+let temporizador;
+function aviso(t){
+  el('aviso').textContent=t;
+  clearTimeout(temporizador);
+  temporizador=setTimeout(()=>el('aviso').textContent='',4200);
+}
+el('colorear').onclick=()=>{
+  const caja=el('cuerpo'), texto=caja.value;
+  let inicio=caja.selectionStart, fin=caja.selectionEnd;
+  caja.focus({preventScroll:true});
+  if(!texto.slice(inicio,fin).trim()){
+    aviso('Selecciona en la narración la frase que quieras colorear.');
+    return;
+  }
+  // Incluye las marcas que toque la selección para no dejar parejas a medias.
+  for(const marca of texto.matchAll(/==(.+?)==/g)){
+    const a=marca.index, b=a+marca[0].length;
+    if(b<=inicio || a>=fin)continue;
+    inicio=Math.min(inicio,a);
+    fin=Math.max(fin,b);
+  }
+  const actual=texto.slice(inicio,fin);
+  const limpio=actual.replace(/==(.+?)==/g,'$1');
+  const marcado=limpio.replace(/\S(?:.*\S)?/g,'==$&==');
+  const nuevo=actual===marcado ? limpio : marcado;
+  caja.setSelectionRange(inicio,fin);
+  // En Brave, insertar como edición de teclado permite deshacer con Ctrl+Z.
+  if(!document.execCommand?.('insertText',false,nuevo)){
+    caja.setRangeText(nuevo,inicio,fin,'end');
+    caja.dispatchEvent(new Event('input',{bubbles:true}));
+  }
+  caja.setSelectionRange(inicio,inicio+nuevo.length);
+};
+el('ir').onclick=()=>el('vista').scrollIntoView();
+el('volver').onclick=()=>form.scrollIntoView();
+for(const k of ['normal','movil'])el(k).onclick=()=>{
+  el('papel').classList.toggle('estrecho',k==='movil');
+  for(const j of ['normal','movil'])el(j).setAttribute('aria-pressed',String(j===k));
+};
+el('copiar').onclick=async()=>{
+  const caja=el('codigo');
+  try{await navigator.clipboard.writeText(caja.value);}
+  catch{
+    const abierto=el('manual').open;
+    el('manual').open=true;caja.focus();caja.select();
+    let copiado=false;
+    try{copiado=document.execCommand('copy');}catch{}
+    if(!copiado){aviso('El HTML está seleccionado. Usa Ctrl+C o ⌘C, o elige Copiar.');return;}
+    el('manual').open=abierto;
+    el('copiar').focus({preventScroll:true});
+  }
+  aviso('HTML copiado. Pégalo en el editor de código del foro y pulsa Previsualizar.');
+};
+el('descargar').onclick=()=>{
+  const url=URL.createObjectURL(new Blob([el('codigo').value],{type:'text/plain;charset=utf-8'}));
+  const a=document.createElement('a');
+
+  a.href=url;
+  a.download='Despacho-de-Catherine.txt';
+  a.click();setTimeout(()=>URL.revokeObjectURL(url),2000);
+};
+pintar();
+</script>
+</body>
+</html>
