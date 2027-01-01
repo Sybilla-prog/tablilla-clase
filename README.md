@@ -7,11 +7,19 @@ Guarda el enlace del editor en favoritos para tenerlo a mano durante todo el cur
 ## Preparar un mensaje
 
 1. En **Mi clase**, escribe el tema, la narración y las indicaciones. Los campos vacíos se ocultan. **Ejemplo** tiene su propio borrador.
-2. Deja una línea vacía entre párrafos. Inicia los diálogos con una raya (—) para resaltarlos. Puedes usar `*cursiva*` y `**negrita**`.
+2. Deja una línea vacía entre párrafos. Puedes usar `*cursiva*` y `**negrita**`.
 3. Pulsa **Copiar HTML**. En Foroactivo, pega el texto en el editor en modo de código, con el HTML activado, y pulsa **Previsualizar**.
 4. Si necesitas conservar una copia del mensaje, pulsa **Guardar .txt** antes de cambiar de turno o de clase.
 
 **Siguiente turno** conserva los datos de la escena y selecciona la cabecera compacta. Para repetir la cabecera ilustrada, elige **Emblema del curso** en **Diseño**. **Nueva clase** conserva los datos de Catherine y el lugar.
+
+## Diálogo y narración en el mismo párrafo
+
+Cada raya (—) abre o cierra el color. Si dejas una sola raya, el diálogo llega hasta el final de la línea.
+
+En `—¿Listos? —preguntó Catherine—. Empecemos.` el inciso «preguntó Catherine» queda en el color de la narración.
+
+Para elegir una frase sin añadir rayas, selecciónala y pulsa **Colorear selección**. También puedes escribir `==Buenos días.== Catherine abrió el libro.` En esa línea solo se colorean los fragmentos entre `==`. Las marcas desaparecen en la vista previa y en el HTML. Vuelve a pulsar el botón con el mismo texto seleccionado para quitar la marca.
 
 ## Dónde se guarda el texto
 

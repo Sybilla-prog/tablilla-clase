@@ -39,7 +39,11 @@ form{min-width:0;background:var(--papel);border:1px solid var(--linea);padding:2
 .controles button:hover{border-color:#ccc7bc}
 p{margin:8px 0 0}
 .nota,.ayuda{font-size:13px;color:var(--gris);line-height:1.5}
-.ayuda{margin:6px 0 0}
+.ayuda{margin:8px 0 0}
+#cuerpo{margin-top:8px}
+#colorear{padding:6px 10px;font-size:13px;border-color:#c1cebf;background:#eef3eb}
+#colorear:hover{background:#e1e9e1}
+#colorear::before{content:"";display:inline-block;width:10px;height:10px;margin-right:6px;border-radius:50%;background:var(--voz);box-shadow:0 0 0 1px #0002}
 .grupo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 16px}
 .grupo>*{min-width:0}
 .ancho{grid-column:1/-1}
@@ -134,8 +138,17 @@ nav{display:flex;gap:10px;align-items:center;justify-content:space-between;paddi
   </fieldset>
   <fieldset>
     <legend class="mini">En el aula</legend>
-    <label>Narración<textarea name="cuerpo" rows="9" placeholder="Escribe aquí la escena de Catherine…" aria-describedby="ayuda"></textarea></label>
-    <div class="ayuda" id="ayuda">Deja una línea vacía entre párrafos. Empieza una línea con — para destacar un diálogo. Usa *cursiva* y **negrita**.</div>
+    <div class="fila">
+      <label for="cuerpo">Narración</label>
+      <button type="button" id="colorear" aria-controls="cuerpo">Colorear selección</button>
+    </div>
+    <textarea id="cuerpo" name="cuerpo" rows="9" placeholder="Escribe aquí la escena de Catherine…" aria-describedby="ayuda"></textarea>
+    <div class="ayuda" id="ayuda">
+      Una raya abre el diálogo y la siguiente lo cierra.<br>
+      <b>—¿Listos?</b> —preguntó Catherine.<br>
+      Si usas el botón, solo se colorea lo que marques en esa línea. Las marcas == se ocultan en la tablilla.<br>
+      Deja una línea vacía entre párrafos. Usa *cursiva* y **negrita**.
+    </div>
   </fieldset>
   <fieldset>
     <legend class="mini">Fuera de rol</legend>
@@ -223,6 +236,21 @@ const campo = s => escapar(s.trim().replace(/[\r\n]+/g,' '));
 const ornamento = (css,html='') => `<div aria-hidden="true" style="${css}">${html}</div>`;
 const filete = (color) => ornamento(`margin:0 auto;width:48%;max-width:175px;background:linear-gradient(90deg,transparent,${color} 33%,transparent 33% 67%,${color} 67%,transparent) center/100% 1px no-repeat;font:16px/18px Georgia,serif;text-align:center;color:${color}`,'✦');
 
+function dialogos(linea, voz) {
+  // Las marcas manuales tienen prioridad solo en la línea que las contiene.
+  const marcados=linea.split(/==(.+?)==/g);
+  const automatico=marcados.length===1;
+  const partes=automatico ? linea.split('—') : marcados;
+  return partes.map((texto,i)=>{
+    if(automatico && i)texto='—'+texto;
+    if(i%2===0)return texto;
+    // Colorea solo el texto, incluso si una cursiva o negrita cruza una raya.
+    return texto.split(/(<\/?(?:strong|em)>)/).map((parte,j)=>
+      j%2 || !parte.trim() ? parte : tramo(`color:${voz};font-weight:bold`,parte)
+    ).join('');
+  }).join('');
+}
+
 function narrativa(s, voz) {
   // El formato se aplica después de escapar las etiquetas que se hayan pegado.
   return s.trim().replace(/\r\n?/g, '\n').split(/\n[ \t]*\n+/).map((p,i)=>{
@@ -230,7 +258,7 @@ function narrativa(s, voz) {
       const t=escapar(linea.trim())
         .replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>')
         .replace(/\*([^*]+)\*/g,'<em>$1</em>');
-      return voz && t.startsWith('—') ? tramo(`color:${voz};font-weight:bold`, t) : t;
+      return voz ? dialogos(t,voz) : t;
     }).join('<br>');
     return bloque(`margin:${i?'0.85em':'0'} 0 0;padding:0`,lineas);
   }).join('');
@@ -336,6 +364,7 @@ function guardar(){
 }
 function pintar(){
   const datos=hojas[hojas.abierta];
+  el('colorear').style.setProperty('--voz',form.elements.namedItem('voz').value);
   const html=componer(datos);
   el('papel').innerHTML=html;
   el('codigo').value=html;
@@ -361,6 +390,33 @@ form.oninput=({target:t})=>{
   hojas[hojas.abierta][t.name]=t.name==='compacto'?t.value==='si':t.value;
   pintar();
   guardar();
+};
+el('colorear').onclick=()=>{
+  const caja=el('cuerpo'), texto=caja.value;
+  let inicio=caja.selectionStart, fin=caja.selectionEnd;
+  caja.focus({preventScroll:true});
+  if(!texto.slice(inicio,fin).trim()){
+    aviso('Selecciona en la narración la frase que quieras colorear.');
+    return;
+  }
+  // Incluye las marcas que toque la selección para no dejar parejas a medias.
+  for(const marca of texto.matchAll(/==(.+?)==/g)){
+    const a=marca.index, b=a+marca[0].length;
+    if(b<=inicio || a>=fin)continue;
+    inicio=Math.min(inicio,a);
+    fin=Math.max(fin,b);
+  }
+  const actual=texto.slice(inicio,fin);
+  const limpio=actual.replace(/==(.+?)==/g,'$1');
+  const marcado=limpio.replace(/\S(?:.*\S)?/g,'==$&==');
+  const nuevo=actual===marcado ? limpio : marcado;
+  caja.setSelectionRange(inicio,fin);
+  // En Brave, insertar como edición de teclado permite deshacer con Ctrl+Z.
+  if(!document.execCommand?.('insertText',false,nuevo)){
+    caja.setRangeText(nuevo,inicio,fin,'end');
+    caja.dispatchEvent(new Event('input',{bubbles:true}));
+  }
+  caja.setSelectionRange(inicio,inicio+nuevo.length);
 };
 function avanzar(etiqueta,defecto){
   const texto=etiqueta.trim();
