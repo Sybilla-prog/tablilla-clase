@@ -1,0 +1,440 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#143d3b">
+<meta name="description" content="Prepara tus clases de Estudios Muggles y copia la tablilla en HTML para Foroactivo.">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex,nofollow">
+<link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PGNpcmNsZSBjeD0iMzIiIGN5PSIzMiIgcj0iMzIiIGZpbGw9IiMxNDNkM2IiLz48Y2lyY2xlIGN4PSIzMiIgY3k9IjMyIiByPSIyOCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZWFjNTdjIiBzdHJva2Utd2lkdGg9IjIiLz48cGF0aCBkPSJNNDcgMjQgUTUwIDEyIDM4IDEyIEMyMiAxMiAxMSAzMSAxNiA0NCBDMjAgNTUgMzggNTQgNDYgNDEgTDQzIDM5IEMzNCA1MiAyMSA1MSAyMiAzOCBTMzAgMTUgMzkgMTUgUTQ1IDE1IDQzIDI0WiIgZmlsbD0iI2Y1ZDI5MiIvPjxwYXRoIGQ9Ik00NSAyNUw0NyAzMEw1MiAzMkw0NyAzNEw0NSAzOUw0MyAzNEwzOCAzMkw0MyAzMFoiIGZpbGw9IiNmNWQyOTIiLz48L3N2Zz4=">
+<title>Estudios Muggles · Cuaderno de Catherine</title>
+<style>
+:root{color-scheme:light;--tinta:#143d3b;--acento:#923526;--papel:#fffdf6;--linea:#d9d4c6;--gris:#615f54}
+body{margin:0;color:var(--tinta);font:15px/1.5 Arial,sans-serif;background:#efece3}
+header,form,nav,form *,header *,nav *{box-sizing:border-box}
+header{background:var(--papel);border-bottom:1px solid var(--linea);position:sticky;top:0;z-index:3}
+.barra{max-width:1270px;display:flex;align-items:center;gap:14px;padding:17px 30px;margin:auto}
+.sello{width:44px;height:44px;border-radius:50%;background:var(--tinta);display:grid;place-items:center;box-shadow:inset 0 0 0 3px var(--tinta),inset 0 0 0 4px #ddb872;color:#f5d292;font:italic 28px Georgia,serif}
+h1,h2,.marca{font-family:Georgia,'Times New Roman',serif;font-weight:normal;margin:0;letter-spacing:-.7px;line-height:1.13}
+h1{font-size:26px}
+.marca{font-size:24px}
+.cab{margin-right:auto}
+.mini{font:700 11px/1.5 'Courier New',monospace;text-transform:uppercase;letter-spacing:1.6px}
+.cab .mini{color:var(--acento)}
+button,select,input,textarea{font:inherit;color:inherit}
+button,summary,select{cursor:pointer}
+button{color:var(--tinta);background:var(--papel);font:600 14px/1.4 Arial,sans-serif;border:1px solid #bbb8a9;border-radius:5px;padding:10px 16px}
+button:hover,button[aria-pressed=true]{background:#e6eee6}
+button.principal{border-color:var(--tinta);background:var(--tinta);color:white}
+button.principal:hover{background:#235451}
+button:active{transform:translateY(1px)}
+:is(button,input,textarea,select,summary):focus-visible{outline:2px solid #238480;outline-offset:3px}
+main{max-width:1210px;margin:0 auto;padding:24px 30px 38px;display:grid;grid-template-columns:minmax(0, .88fr) minmax(0,1.12fr);gap:30px}
+form{min-width:0;background:var(--papel);border:1px solid var(--linea);padding:24px 26px;border-radius:6px}
+.fila,.controles{display:flex;gap:10px;justify-content:space-between;align-items:center;flex-wrap:wrap}
+.controles{gap:4px}
+.controles button{padding:5px 10px;font-size:13px;border-color:transparent;background:none}
+.controles button[aria-pressed=true]{background:#e1e9e1;color:#123631}
+.controles button:hover{border-color:#ccc7bc}
+p{margin:8px 0 0}
+.nota,.ayuda{font-size:13px;color:var(--gris);line-height:1.5}
+.ayuda{margin:6px 0 0}
+.grupo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 16px}
+.grupo>*{min-width:0}
+.ancho{grid-column:1/-1}
+fieldset{border:0;border-top:1px solid var(--linea);min-width:0;padding:13px 0 0;margin:20px 0 0}
+legend{color:var(--acento);padding:0 12px 0 0}
+label{display:block;font:600 13px/1.4 Arial,sans-serif}
+input,textarea,select{width:100%;margin:4px 0 0;border-radius:4px;border:1px solid #c9c6ba;background:#fffefa;padding:9px 10px;font:400 15px/1.4 Arial,sans-serif;display:block}
+textarea{resize:vertical;font:17px/1.5 Georgia,serif;min-height:80px;color:#262c29}
+input[type=color]{height:41px;padding:4px;cursor:pointer}
+select{height:41px;padding:6px}
+details{margin-top:16px;border-top:1px solid var(--linea);padding:12px 0 0}
+details[open] summary{margin-bottom:10px}
+summary{font-weight:bold;font-size:14px}
+ol{font-size:14px;margin:5px 0;padding-left:22px}
+li{padding-bottom:5px}
+#codigo{font:13px/1.45 'Courier New',monospace;overflow-wrap:anywhere;white-space:pre-wrap;word-break:break-all}
+#estado{font-size:12px;color:var(--gris);margin-top:14px}
+#vista{min-width:0}
+nav{display:flex;gap:10px;align-items:center;justify-content:space-between;padding:1px 4px 9px;min-height:32px}
+#papel{padding:10px 20px;min-height:260px;overflow:auto;max-height:calc(100dvh - 180px);background:#253333;border-radius:6px;scrollbar-color:#8f9a8d #253333}
+#papel>div{box-shadow:0 6px 18px #0003}
+#papel.estrecho>div{max-width:320px!important}
+#vista{position:sticky;top:105px;align-self:start}
+#aviso{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);z-index:4;border-radius:6px;box-shadow:0 4px 15px #0003;background:var(--tinta);color:white;width:max-content;max-width:80vw;padding:12px 18px;text-align:center}
+#aviso:empty{display:none}
+#ir,#volver{display:none}
+#plantillas{margin-top:16px;padding-top:13px;border-top:1px solid var(--linea)}
+#plantillas button,#volver,#ir{font-size:13px;padding:6px 10px}
+@media(max-width:930px){
+  main{padding:16px;gap:16px;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr)}
+  .barra{padding:13px 16px}
+  form{padding:18px}
+  #papel{padding:6px 10px}
+}
+@media(max-width:750px){
+  main{display:block;max-width:620px;margin:auto;padding:12px}
+  #vista{position:static;margin-top:20px;scroll-margin-top:135px}
+  #papel{max-height:none;padding:2px 6px}
+  #ir,#volver{display:inline}
+  .sello,nav .controles{display:none}
+  .barra{flex-wrap:wrap;gap:8px;padding:12px}
+  .cab{width:100%;display:flex;align-items:center;justify-content:space-between;gap:6px}
+  .cab .mini{font-size:10px}
+  h1{font-size:22px}
+  button,#ir{font-size:13px;padding:8px 9px;flex:auto}
+  form{padding:18px 14px;scroll-margin-top:135px}
+  input,select{font-size:16px}
+  .grupo{column-gap:10px}
+  #papel.estrecho>div{max-width:555px!important}
+  nav{padding:0 0 8px}
+}
+@media(max-width:420px){.cab .mini{display:none}.barra{gap:5px}.grupo{grid-template-columns:minmax(0,1fr)}.fila{gap:8px}#papel{background:transparent;padding:0}#papel>div{box-shadow:none}}
+</style>
+</head>
+<body>
+<header>
+  <div class="barra">
+    <span aria-hidden="true" class="sello">C</span>
+    <div class="cab"><div class="mini">Cuaderno de Catherine</div><h1>Estudios <i>Muggles</i></h1></div>
+    <button id="ir">Ver tablilla</button>
+    <button id="descargar" title="Guardar el código como archivo de texto">Guardar .txt</button>
+    <button class="principal" id="copiar">Copiar HTML</button>
+  </div>
+</header>
+<main>
+<form id="campos" autocomplete="off">
+  <div class="fila">
+    <h2 class="marca">Tu tablilla</h2>
+    <div class="controles"><button type="button" id="borrador" aria-pressed="true">Mi clase</button><button type="button" id="muestra" aria-pressed="false">Ejemplo</button></div>
+  </div>
+  <p class="nota" id="consejo">Los campos vacíos se ocultan. Consulta el ejemplo sin perder tu borrador.</p>
+  <noscript>Abre este archivo con JavaScript activado o utiliza las plantillas en texto que lo acompañan.</noscript>
+  <fieldset>
+    <legend class="mini">Cabecera</legend>
+    <div class="grupo">
+      <label>Profesora<input name="prof" placeholder="Catherine"></label>
+      <label>Curso escolar<input name="curso" placeholder="2033 / 2034"></label>
+      <label>Diseño<select name="compacto"><option value="no">Emblema del curso</option><option value="si">Compacto</option></select></label>
+      <label>Color del diálogo<input type="color" name="voz" value="#923526"></label>
+    </div>
+  </fieldset>
+  <fieldset>
+    <legend class="mini">Datos de la clase</legend>
+    <div class="grupo">
+      <label class="ancho">Título<input name="titulo" placeholder="Tema de la sesión (opcional)"></label>
+      <label>Clase<input name="clase" placeholder="Clase 01"></label>
+      <label>Turno<input name="turno" placeholder="Turno I"></label>
+      <label>Fecha de rol<input name="fecha" placeholder="Día, mes y año"></label>
+      <label>Hora<input name="hora" placeholder="Hora de la clase"></label>
+      <label class="ancho">Lugar<input name="lugar" placeholder="Aula de Estudios Muggles"></label>
+    </div>
+  </fieldset>
+  <fieldset>
+    <legend class="mini">En el aula</legend>
+    <label>Narración<textarea name="cuerpo" rows="9" placeholder="Escribe aquí la escena de Catherine…" aria-describedby="ayuda"></textarea></label>
+    <div class="ayuda" id="ayuda">Deja una línea vacía entre párrafos. Empieza una línea con — para destacar un diálogo. Usa *cursiva* y **negrita**.</div>
+  </fieldset>
+  <fieldset>
+    <legend class="mini">Fuera de rol</legend>
+    <div class="grupo">
+      <label class="ancho">Indicaciones y tiradas<textarea name="instrucciones" rows="4" placeholder="Qué pueden hacer los personajes en este turno…"></textarea></label>
+      <label class="ancho">Fin del turno<input name="plazo" placeholder="Día, hora y zona horaria"></label>
+    </div>
+  </fieldset>
+  <div class="fila" id="plantillas">
+    <button type="button" id="reiniciar">Nueva clase</button>
+    <button type="button" id="siguiente">Siguiente turno</button>
+    <button type="button" id="deshacer" hidden>Deshacer</button>
+    <span class="nota" id="largo"></span>
+  </div>
+  <p id="estado" role="status"></p>
+  <details>
+    <summary>Cómo usarla en Foroactivo</summary>
+    <ol>
+      <li>Revisa las fechas de rol y el plazo real. Los campos que dejes en blanco se ocultarán.</li>
+      <li>Pulsa <b>Copiar HTML</b>. Si el navegador no permite copiar, pulsa <b>Guardar .txt</b> y copia el contenido del archivo completo.</li>
+      <li>En el foro, pon el editor del mensaje en modo de código. Pega el contenido directamente, sin rodearlo con etiquetas [code].</li>
+      <li>Comprueba que el HTML está activo en tus preferencias y en el mensaje. Pulsa <b>Previsualizar</b> antes de enviar.</li>
+      <li>Después de guardar una copia, utiliza <b>Siguiente turno</b> para continuar una escena con la cabecera compacta o <b>Nueva clase</b> para cambiar de tema conservando tus datos.</li>
+    </ol>
+    <p class="nota">El HTML de la tablilla solo contiene texto y estilos. El editor funciona en este archivo y no publica nada en el foro.</p>
+  </details>
+  <details id="manual">
+    <summary>Ver el HTML para copiar a mano</summary>
+    <textarea id="codigo" readonly rows="6" aria-label="HTML de la tablilla"></textarea>
+  </details>
+</form>
+<section id="vista" aria-label="Vista previa de la tablilla">
+  <nav>
+    <span class="mini">Vista previa</span>
+    <button type="button" id="volver">Volver a editar</button>
+    <div class="controles">
+      <button id="normal" aria-pressed="true">Foro</button>
+      <button id="movil" aria-pressed="false">Móvil</button>
+    </div>
+  </nav>
+  <div id="papel" tabindex="0" aria-label="Contenido del mensaje"></div>
+</section>
+</main>
+<div id="aviso" role="status" aria-live="polite"></div>
+<script>
+'use strict';
+/* El editor y los archivos para el foro usan la misma plantilla. */
+const base = {
+  prof: 'Catherine', curso: '2033 / 2034', clase: 'Clase 01', turno: 'Turno I',
+  titulo: '', fecha: '', hora: '', lugar: 'Aula de Estudios Muggles',
+  cuerpo: '', instrucciones: '', plazo: '', voz: '#923526', compacto: false
+};
+
+const ejemplo = {
+  ...base, titulo:'Entre dos mundos', fecha:'Septiembre de 2033', hora:'10:00 h',
+  cuerpo: `Catherine se sentó en el borde de la mesa y, con un gesto de la mano, invitó a los alumnos a guardar las plumas.
+
+—Me gustaría saber una cosa antes de empezar.
+
+Tras ella, en la pizarra, se leía *«¿Y si…?»*.
+
+—Imaginad que mañana os despertáis en una casa muggle. ¿En qué momento del día echaríais de menos la varita por primera vez?`,
+  instrucciones: 'Podéis responder a Catherine o comentar la pregunta con un compañero. Dejad vuestra propia pregunta al final del turno.',
+  plazo: '7 de septiembre, 23:59 h (Madrid)'
+};
+const plantilla = {
+  ...base,
+  titulo: 'Título de la clase', fecha: 'Fecha de rol', hora: 'Hora', lugar: 'Lugar',
+  cuerpo: 'Narración de Catherine.\n\n—Diálogo de Catherine.\n\nContinuación de la escena.',
+  instrucciones: 'Indicaciones para el turno y tiradas, si las hay.',
+  plazo: 'Fecha y hora'
+};
+
+function escapar(texto) {
+  return String(texto).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+}
+const serif = "Georgia,'Times New Roman',serif";
+const mono = "'Courier New',monospace";
+const verde = '#113d3d', oro = '#e6bf78', rojo = '#923526', papel = '#faf3df';
+const bloque = (css, html) => `<div style="${css}">${html}</div>`;
+const tramo = (css, html) => `<span style="${css}">${html}</span>`;
+const fino = (px, color, espacio=1.5) => `font:bold ${px}px/1.5 ${mono};text-transform:uppercase;letter-spacing:${espacio}px;color:${color}`;
+const campo = s => escapar(s.trim().replace(/[\r\n]+/g,' '));
+const ornamento = (css,html='') => `<div aria-hidden="true" style="${css}">${html}</div>`;
+const filete = (color) => ornamento(`margin:0 auto;width:48%;max-width:175px;background:linear-gradient(90deg,transparent,${color} 33%,transparent 33% 67%,${color} 67%,transparent) center/100% 1px no-repeat;font:16px/18px Georgia,serif;text-align:center;color:${color}`,'✦');
+
+function narrativa(s, voz) {
+  // El formato se aplica después de escapar las etiquetas que se hayan pegado.
+  return s.trim().replace(/\r\n?/g, '\n').split(/\n[ \t]*\n+/).map((p,i)=>{
+    const lineas=p.split('\n').map(linea=>{
+      const t=escapar(linea.trim())
+        .replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>')
+        .replace(/\*([^*]+)\*/g,'<em>$1</em>');
+      return voz && t.startsWith('—') ? tramo(`color:${voz};font-weight:bold`, t) : t;
+    }).join('<br>');
+    return bloque(`margin:${i?'0.85em':'0'} 0 0;padding:0`,lineas);
+  }).join('');
+}
+/* Emblema del curso. Las dos mitades comparten el mismo libro abierto. */
+function ilustracion() {
+  const pos='position:absolute;box-sizing:border-box;';
+  const capa=(css,t='')=>bloque(pos+css,t);
+  const recorte=(p,f)=>capa('inset:0;background:'+f+';clip-path:polygon('+p+')');
+  const estrella=(x,y,n,c=oro)=>capa(`left:${x}%;top:${y}%;color:${c};font:${n}px/1 Georgia,serif`,'✦');
+  const ala=lado=>capa(`${lado}:1%;top:0;width:calc(49% - 102px);height:100%;`,
+    capa('left:3%;width:94%;top:72%;height:1px;background:linear-gradient(90deg,transparent,#dcb375,transparent)')+
+    estrella(36,49,13)+estrella(76,29,7,papel));
+  const sol=capa('left:54px;top:10px;width:92px;height:92px;border-radius:50%;background:repeating-conic-gradient(from 2deg,#ffdf8870 0deg 1deg,transparent 1deg 9deg),linear-gradient(#ffdf96,#bd773e);box-shadow:0 0 0 4px #164444,0 0 0 5px #c79e5f,0 0 32px #efbb6c36');
+  const horizonte=recorte('12px 93px,12px 75px,32px 71px,32px 49px,46px 49px,46px 62px,64px 62px,74px 48px,79px 55px,83px 55px,83px 40px,86px 26px,89px 40px,89px 69px,94px 66px,94px 57px,99px 57px,99px 66px,106px 65px,106px 49px,111px 49px,111px 52px,119px 52px,119px 40px,124px 40px,124px 44px,132px 44px,132px 65px,144px 65px,144px 49px,153px 49px,153px 59px,174px 59px,174px 68px,188px 75px,188px 93px','#518176');
+  const castillo=recorte('7px 93px,7px 83px,15px 72px,21px 76px,21px 59px,18px 59px,26px 37px,34px 59px,31px 59px,31px 71px,39px 61px,39px 45px,36px 45px,44px 18px,52px 45px,49px 45px,49px 63px,56px 66px,56px 39px,51px 39px,63px 3px,75px 39px,70px 39px,70px 56px,75px 47px,81px 57px,86px 57px,92px 74px,98px 74px,100px 97px','#06282c');
+  const ciudad=recorte('100px 97px,103px 78px,108px 75px,108px 65px,114px 65px,114px 56px,118px 56px,118px 60px,123px 60px,123px 73px,129px 73px,129px 36px,127px 36px,127px 32px,131px 32px,131px 26px,136px 10px,141px 26px,141px 32px,145px 32px,145px 36px,143px 36px,143px 64px,150px 64px,150px 53px,156px 53px,156px 34px,166px 22px,166px 62px,171px 62px,171px 51px,179px 51px,179px 74px,192px 82px,192px 93px','#06282c');
+  const luces=capa('left:25px;top:63px;width:2px;height:4px;background:#ffe8a8;box-shadow:18px -13px #d6954b,18px -3px #ffd684,34px -19px #fff3bd,40px -19px #fff3bd,34px -9px #cc8e39,40px -9px #e6bb76,50px -1px #fde2a7,50px 9px #ffc663,57px 9px #ffc663,87px 7px #d89651,93px 7px #ffe4a8,106px -9px #eeb254,110px -9px #ffda84,114px -9px #eeb254,106px 0 #eeb254,110px 0 #ffda84,114px 0 #eeb254,128px -4px #ebaf53,149px -7px #ffd48b,149px -1px #ffde9a')+
+    capa('top:22px;left:161px;width:1px;height:39px;background:#7da39b;transform:rotate(7deg)')+
+    capa('top:38px;left:130px;width:12px;height:12px;border:1px solid #dfa54c;border-radius:50%;background:#ffde92',capa('left:2px;top:2px;width:4px;height:4px;border:solid #75462b;border-width:0 1px 1px 0;transform:rotate(-25deg)'));
+  const pagina=lado=>capa(`${lado}:6px;top:80px;width:94px;height:23px;border:1px solid #e8c278;border-radius:90% 60% 0 0/72% 45% 0 0;background:linear-gradient(90deg,#d9a660,#fde8a9 27%,#f6d68d 72%,#cc8a40);box-shadow:0 2px #0e3939,0 4px #eac57c,0 6px #0e3939,0 8px #c0904d;transform:${lado==='right'?'scaleX(-1) ':''}skewY(7deg)`,
+    capa('left:12px;right:8px;top:6px;border-radius:80% 60% 0 0;height:12px;border-top:1px solid #b88541;box-shadow:0 -4px 0 -3px #fff3bc'));
+  return ornamento('position:relative;margin:-8px auto 0;margin-top:clamp(-8px,calc(23px - 6cqw),6px);height:125px;max-width:455px',
+    ala('left')+ala('right')+
+    capa('top:0;left:50%;margin-left:-100px;width:200px;height:125px',
+      sol+estrella(8,12,10)+estrella(39,1,7)+estrella(48,17,14,'#975e31')+estrella(76,5,11)+estrella(92,30,7)+
+      horizonte+capa('inset:0;filter:drop-shadow(0 -1px 0 #e5ba72)',castillo+ciudad)+luces+pagina('left')+pagina('right')
+    )
+  );
+}
+
+function componer(d) {
+  const franja='height:3px;background:linear-gradient(90deg,#ae7943,#f3d485,#ae7943)';
+  const cabecera = bloque(`padding:9px;background:radial-gradient(ellipse at 50% 30%,#225652,transparent 78%),${verde};text-align:center;color:${papel}`,
+    bloque('border:1px solid #b5975d;padding:15px 3% 18px',
+      bloque(`display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:4px;${fino(11,oro,1.7)}`,
+        tramo('color:inherit','Hogwarts')+ (d.curso.trim()?tramo('color:inherit',campo(d.curso)):'')
+      )+
+      (d.compacto?'':ilustracion())+
+      bloque(`margin:${d.compacto?'7':'5'}px 0 8px;padding:0;font:normal ${d.compacto?'33px':'40px'}/1.05 ${serif};${d.compacto?'':'font-size:clamp(32px,10.6cqw,52px);'}letter-spacing:-1.6px;color:${papel}`,
+        'Estudios '+tramo(`font-style:italic;color:#f6cf89`,'Muggles'))+
+      (d.prof.trim()?bloque(fino(12,'#fcdfab',2), 'Profesora '+campo(d.prof)):'')
+    )
+  );
+  const orden=[d.clase,d.turno].map(campo).filter(Boolean).join(' &nbsp;✦&nbsp; ');
+  const cuando=[d.fecha,d.hora].map(campo).filter(Boolean).join(' &nbsp;·&nbsp; ');
+  const datos=[cuando,campo(d.lugar)].filter(Boolean).map(t=>tramo('display:inline-block;max-width:100%',t)).join(' &nbsp;·&nbsp; ');
+  const titulo = bloque('text-align:center;margin:0 0 17px',
+    (orden?bloque(fino(12,rojo,2),orden):'')+
+    (d.titulo.trim()?bloque(`margin:6px 0;font:normal 32px/1.12 ${serif};letter-spacing:-.7px;color:${verde}`,campo(d.titulo)):'')+
+    (datos?bloque(`margin:8px 0 14px;font:italic 15px/1.48 ${serif};color:#5d5342`,datos):'')+
+    filete('#ab7c42')
+  );
+  const off = d.instrucciones.trim() || d.plazo.trim() ?
+    bloque('margin:25px 0 0;padding:15px 5% 16px;border:1px solid #cbb895;background:#f2e7cb;text-align:left;color:#33332e;font:15px/1.5 Arial,sans-serif',
+      bloque(fino(13,verde,1.9)+';margin-bottom:6px','Fuera de rol')+
+      (d.instrucciones.trim()?narrativa(d.instrucciones,false):'')+
+      (d.plazo.trim()?bloque('margin:11px 0 0;padding-top:9px;border-top:1px dashed #bba67c;font-size:14px;line-height:1.55',
+        tramo(fino(12,rojo,1.2),'Fin del turno')+' &nbsp;'+campo(d.plazo)):'')
+    ):'';
+  const interior=bloque(`background:${papel};padding:${d.compacto?'19':'26'}px 7% 26px;color:#312e27`,
+    (orden||datos||d.titulo.trim()?titulo:'')+
+    (d.cuerpo.trim()?bloque(`font:normal 17px/1.58 ${serif};text-align:left;color:#302f2a`,narrativa(d.cuerpo,/^#[a-f0-9]{6}$/i.test(d.voz) ? d.voz : rojo)):'')+
+    off
+  );
+  return bloque(`box-sizing:border-box;container-type:inline-size;width:100%;max-width:555px;margin:12px auto;padding:0;background:${papel};border:1px solid #95733f;color:#312e27;overflow-wrap:anywhere;white-space:normal;text-align:left;font:normal 16px/1.5 ${serif};letter-spacing:normal;text-transform:none`,
+    cabecera+ornamento(franja)+interior+ornamento(`height:7px;border-top:2px solid #c7a361;background:${verde}`)
+  );
+}
+
+const el=id=>document.getElementById(id);
+const form=el('campos');
+const nueva={...base};
+const clave='catherine-estudios-muggles-curso-v2';
+let disponible=true;
+function recuperar(){
+  const vacio={muestra:{...ejemplo},borrador:{...nueva},abierta:'borrador'};
+  try{
+    const datos=JSON.parse(localStorage.getItem(clave));
+    if(!datos)return vacio;
+    if(datos.abierta==='muestra')vacio.abierta='muestra';
+    for(const modo of ['muestra','borrador'])for(const [k,v] of Object.entries(base)){
+      if(typeof datos[modo]?.[k]===typeof v)vacio[modo][k]=datos[modo][k];
+    }
+  }catch{disponible=false;}
+  return vacio;
+}
+const hojas=recuperar();
+const previos={};
+let temporizador;
+function aviso(t){
+  el('aviso').textContent=t;
+  clearTimeout(temporizador);
+  temporizador=setTimeout(()=>el('aviso').textContent='',4200);
+}
+function guardar(){
+  try{localStorage.setItem(clave,JSON.stringify(hojas));disponible=true;}catch{disponible=false;}
+  el('estado').textContent=disponible?'Borrador guardado en este navegador. Para conservar una copia, guarda el .txt.':'No se puede guardar en este navegador. Guarda el .txt antes de cerrar.';
+}
+function pintar(){
+  const datos=hojas[hojas.abierta];
+  const html=componer(datos);
+  el('papel').innerHTML=html;
+  el('codigo').value=html;
+  el('largo').textContent=html.length.toLocaleString('es-ES')+' caracteres';
+}
+function mostrar(modo){
+  const esEjemplo=modo==='muestra';
+  hojas.abierta=modo;
+  const datos=hojas[modo];
+  for(const k of Object.keys(base))form.elements.namedItem(k).value=k==='compacto'?(datos[k]?'si':'no'):datos[k];
+  for(const k of ['muestra','borrador'])el(k).setAttribute('aria-pressed',String(modo===k));
+  el('consejo').textContent=esEjemplo?'Este ejemplo es independiente de tu borrador. Vuelve a «Mi clase» para preparar tu sesión.':'Los campos vacíos se ocultan. Puedes consultar el ejemplo sin perder lo que escribas aquí.';
+  el('reiniciar').textContent=esEjemplo?'Restaurar ejemplo':'Nueva clase';
+  el('siguiente').hidden=esEjemplo;
+  el('deshacer').hidden=!previos[modo];
+  pintar();
+  el('papel').scrollTop=0;
+}
+for(const modo of ['muestra','borrador'])el(modo).onclick=()=>{mostrar(modo);guardar();};
+form.onsubmit=e=>e.preventDefault();
+form.oninput=({target:t})=>{
+  if(!Object.hasOwn(base,t.name))return;
+  hojas[hojas.abierta][t.name]=t.name==='compacto'?t.value==='si':t.value;
+  pintar();
+  guardar();
+};
+function avanzar(etiqueta,defecto){
+  const texto=etiqueta.trim();
+  if(!texto)return '';
+  const n=texto.match(/(\d+)$/);
+  if(n&&n[0].length<10)return texto.slice(0,n.index)+String(Number(n[0])+1).padStart(n[0].length,'0');
+  // Se conservan los números romanos de clase o turno.
+  const romanos=['','I','II','III','IV','V','VI','VII','VIII','IX'];
+  const escritos=['','X','XX','XXX'].flatMap(x=>romanos.map(y=>x+y)).concat('XL');
+  const r=texto.match(/\b([IVX]+)$/i);
+  if(r){
+    const i=escritos.indexOf(r[1].toUpperCase());
+    if(i>0&&i<escritos.length-1)return texto.slice(0,r.index)+escritos[i+1];
+  }
+  return defecto;
+}
+function cambiar(inicial,mensaje){
+  const modo=hojas.abierta,actual=hojas[modo];
+  if(JSON.stringify(actual)===JSON.stringify(inicial))return;
+  if(!confirm(mensaje+' Podrás deshacer este cambio mientras sigas en la página.'))return;
+  previos[modo]={datos:{...actual},inicio:JSON.stringify(inicial)};
+  hojas[modo]=inicial;
+  mostrar(modo);guardar();
+  form.scrollIntoView();
+}
+el('reiniciar').onclick=()=>{
+  if(hojas.abierta==='muestra'){
+    cambiar({...ejemplo},'¿Restaurar el ejemplo original?');
+    return;
+  }
+  const a=hojas.borrador;
+  cambiar({...nueva,prof:a.prof,curso:a.curso,voz:a.voz,lugar:a.lugar,
+    clase:avanzar(a.clase,base.clase),turno:a.turno.trim()?base.turno:''},
+    '¿Empezar una clase nueva? Se conservarán la profesora, el curso, el color y el lugar. Guarda el .txt antes de continuar si quieres conservar la clase actual.');
+};
+el('siguiente').onclick=()=>{
+  const a=hojas.borrador;
+  cambiar({...a,turno:avanzar(a.turno,'Turno II'),compacto:true,cuerpo:'',plazo:'',instrucciones:''},
+    '¿Pasar al siguiente turno? Se conservarán los datos de la clase y se vaciarán la narración, las indicaciones y el plazo. Guarda el .txt antes de continuar si quieres conservar el turno actual.');
+};
+el('deshacer').onclick=()=>{
+  const modo=hojas.abierta,anterior=previos[modo];
+  if(!anterior)return;
+  if(JSON.stringify(hojas[modo])!==anterior.inicio && !confirm('¿Descartar los cambios recientes y recuperar el texto anterior?'))return;
+  hojas[modo]=anterior.datos;delete previos[modo];
+  mostrar(modo);guardar();
+};
+el('ir').onclick=()=>el('vista').scrollIntoView();
+el('volver').onclick=()=>form.scrollIntoView();
+for(const k of ['normal','movil'])el(k).onclick=()=>{
+  el('papel').classList.toggle('estrecho',k==='movil');
+  for(const j of ['normal','movil'])el(j).setAttribute('aria-pressed',String(j===k));
+};
+el('copiar').onclick=async()=>{
+  const caja=el('codigo');
+  try{await navigator.clipboard.writeText(caja.value);}
+  catch{
+    const abierto=el('manual').open;
+    el('manual').open=true;caja.focus();caja.select();
+    let copiado=false;
+    try{copiado=document.execCommand('copy');}catch{}
+    if(!copiado){aviso('El HTML está seleccionado. Usa Ctrl+C o ⌘C, o elige Copiar.');return;}
+    el('manual').open=abierto;
+    el('copiar').focus({preventScroll:true});
+  }
+  aviso('HTML copiado. Pégalo en el editor de código del foro y pulsa Previsualizar.');
+};
+el('descargar').onclick=()=>{
+  const url=URL.createObjectURL(new Blob([el('codigo').value],{type:'text/plain;charset=utf-8'}));
+  const a=document.createElement('a');
+  const {clase,turno}=hojas[hojas.abierta];
+  a.href=url;
+  a.download='Estudios-Muggles-'+([clase,turno].filter(Boolean).join('-')||'Clase').replace(/[^a-zA-Z0-9áéíóúÁÉÍÓÚüÜñÑ]+/g,'-')+'.txt';
+  a.click();setTimeout(()=>URL.revokeObjectURL(url),2000);
+};
+mostrar(hojas.abierta);
+if(disponible)el('estado').textContent='Los cambios se guardan en este navegador. Usa «Guardar .txt» para conservar una copia.';
+else el('estado').textContent='Guarda el .txt antes de cerrar el editor.';
+</script>
+</body>
+</html>
