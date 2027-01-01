@@ -11,7 +11,9 @@ Guarda el enlace del editor en favoritos para tenerlo a mano durante todo el cur
 3. Pulsa **Copiar HTML**. En Foroactivo, pega el texto en el editor en modo de código, con el HTML activado, y pulsa **Previsualizar**.
 4. Si necesitas conservar una copia del mensaje, pulsa **Guardar .txt** antes de cambiar de turno o de clase.
 
-**Siguiente turno** conserva los datos de la escena y selecciona la cabecera compacta. Para repetir la cabecera ilustrada, elige **Emblema del curso** en **Diseño**. **Nueva clase** conserva los datos de Catherine y el lugar.
+En **Fuera de rol**, indica el **Límite de posteo** (hasta cuándo puede responder el alumnado) y el **Próximo turno** (cuándo publicarás la continuación). Puedes rellenar una sola fecha, las dos o ninguna. Las fechas incluyen la hora y la zona horaria que escribas. El antiguo «Fin del turno» se conserva como límite de posteo.
+
+**Siguiente turno** conserva los datos de la escena, selecciona la cabecera compacta y vacía las dos fechas de fuera de rol. Para repetir la cabecera ilustrada, elige **Emblema del curso** en **Diseño**. **Nueva clase** conserva los datos de Catherine y el lugar.
 
 ## Diálogo y narración en el mismo párrafo
 

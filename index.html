@@ -154,7 +154,8 @@ nav{display:flex;gap:10px;align-items:center;justify-content:space-between;paddi
     <legend class="mini">Fuera de rol</legend>
     <div class="grupo">
       <label class="ancho">Indicaciones y tiradas<textarea name="instrucciones" rows="4" placeholder="Qué pueden hacer los personajes en este turno…"></textarea></label>
-      <label class="ancho">Fin del turno<input name="plazo" placeholder="Día, hora y zona horaria"></label>
+      <label class="ancho">Límite de posteo<input name="plazo" placeholder="Hasta cuándo pueden responder"></label>
+      <label class="ancho">Próximo turno<input name="proximo" placeholder="Cuándo publicarás el siguiente turno"></label>
     </div>
   </fieldset>
   <div class="fila" id="plantillas">
@@ -167,7 +168,7 @@ nav{display:flex;gap:10px;align-items:center;justify-content:space-between;paddi
   <details>
     <summary>Cómo usarla en Foroactivo</summary>
     <ol>
-      <li>Revisa las fechas de rol y el plazo real. Los campos que dejes en blanco se ocultarán.</li>
+      <li>Revisa la fecha de rol, el límite de posteo y la publicación del próximo turno. Incluye la zona horaria si hace falta. Los campos vacíos se ocultarán.</li>
       <li>Pulsa <b>Copiar HTML</b>. Si el navegador no permite copiar, pulsa <b>Guardar .txt</b> y copia el contenido del archivo completo.</li>
       <li>En el foro, pon el editor del mensaje en modo de código. Pega el contenido directamente, sin rodearlo con etiquetas [code].</li>
       <li>Comprueba que el HTML está activo en tus preferencias y en el mensaje. Pulsa <b>Previsualizar</b> antes de enviar.</li>
@@ -199,7 +200,7 @@ nav{display:flex;gap:10px;align-items:center;justify-content:space-between;paddi
 const base = {
   prof: 'Catherine', curso: '2033 / 2034', clase: 'Clase 01', turno: 'Turno I',
   titulo: '', fecha: '', hora: '', lugar: 'Aula de Estudios Muggles',
-  cuerpo: '', instrucciones: '', plazo: '', voz: '#669933', compacto: false
+  cuerpo: '', instrucciones: '', plazo: '', proximo: '', voz: '#669933', compacto: false
 };
 
 const ejemplo = {
@@ -212,14 +213,16 @@ Tras ella, en la pizarra, se leía *«¿Y si…?»*.
 
 —Imaginad que mañana os despertáis en una casa muggle. ¿En qué momento del día echaríais de menos la varita por primera vez?`,
   instrucciones: 'Podéis responder a Catherine o comentar la pregunta con un compañero. Dejad vuestra propia pregunta al final del turno.',
-  plazo: '7 de septiembre, 23:59 h (Madrid)'
+  plazo: '7 de septiembre, 23:59 h (Madrid)',
+  proximo: '8 de septiembre, 18:00 h (Madrid)'
 };
 const plantilla = {
   ...base,
   titulo: 'Título de la clase', fecha: 'Fecha de rol', hora: 'Hora', lugar: 'Lugar',
   cuerpo: 'Narración de Catherine.\n\n—Diálogo de Catherine.\n\nContinuación de la escena.',
   instrucciones: 'Indicaciones para el turno y tiradas, si las hay.',
-  plazo: 'Fecha y hora'
+  plazo: 'Fecha y hora de cierre',
+  proximo: 'Fecha y hora de publicación'
 };
 
 function escapar(texto) {
@@ -312,12 +315,20 @@ function componer(d) {
     (datos?bloque(`margin:8px 0 14px;font:italic 15px/1.48 ${serif};color:#5d5342`,datos):'')+
     filete('#ab7c42')
   );
-  const off = d.instrucciones.trim() || d.plazo.trim() ?
+  const fechas=[
+    ['Límite de posteo',d.plazo,rojo],
+    ['Próximo turno',d.proximo,verde]
+  ].filter(([,valor])=>valor.trim()).map(([etiqueta,valor,color])=>
+    bloque('display:flex;flex-wrap:wrap;align-items:baseline;column-gap:10px',
+      tramo(fino(12,color,1.2)+';min-width:145px',etiqueta)+' '+tramo('min-width:0',campo(valor)))
+  ).join('');
+  const indicaciones=d.instrucciones.trim();
+  const off = indicaciones || fechas ?
     bloque('margin:25px 0 0;padding:15px 5% 16px;border:1px solid #cbb895;background:#f2e7cb;text-align:left;color:#33332e;font:15px/1.5 Arial,sans-serif',
       bloque(fino(13,verde,1.9)+';margin-bottom:6px','Fuera de rol')+
-      (d.instrucciones.trim()?narrativa(d.instrucciones,false):'')+
-      (d.plazo.trim()?bloque('margin:11px 0 0;padding-top:9px;border-top:1px dashed #bba67c;font-size:14px;line-height:1.55',
-        tramo(fino(12,rojo,1.2),'Fin del turno')+' &nbsp;'+campo(d.plazo)):'')
+      (indicaciones?narrativa(indicaciones,false):'')+
+      (fechas?bloque('display:grid;gap:6px;font-size:14px;line-height:1.55;'+
+        (indicaciones?'margin-top:11px;padding-top:9px;border-top:1px dashed #bba67c':''),fechas):'')
     ):'';
   const interior=bloque(`background:${papel};padding:${d.compacto?'19':'26'}px 7% 26px;color:#312e27`,
     (orden||datos||d.titulo.trim()?titulo:'')+
@@ -347,6 +358,9 @@ function recuperar(){
       // Solo los borradores anteriores al cambio heredaron este rojo por defecto.
       if(!datos.vozInicial && vacio[modo].voz==='#923526')vacio[modo].voz=base.voz;
     }
+    // Evita añadir una fecha ficticia si ya se había editado el ejemplo anterior.
+    if(datos.muestra && !Object.hasOwn(datos.muestra,'proximo') &&
+       Object.keys(base).some(k=>vacio.muestra[k]!==ejemplo[k]))vacio.muestra.proximo='';
   }catch{disponible=false;}
   return vacio;
 }
@@ -454,8 +468,8 @@ el('reiniciar').onclick=()=>{
 };
 el('siguiente').onclick=()=>{
   const a=hojas.borrador;
-  cambiar({...a,turno:avanzar(a.turno,'Turno II'),compacto:true,cuerpo:'',plazo:'',instrucciones:''},
-    '¿Pasar al siguiente turno? Se conservarán los datos de la clase y se vaciarán la narración, las indicaciones y el plazo. Guarda el .txt antes de continuar si quieres conservar el turno actual.');
+  cambiar({...a,turno:avanzar(a.turno,'Turno II'),compacto:true,cuerpo:'',plazo:'',proximo:'',instrucciones:''},
+    '¿Pasar al siguiente turno? Se conservarán los datos de la clase y se vaciarán la narración, las indicaciones y las dos fechas de fuera de rol. Guarda el .txt antes de continuar si quieres conservar el turno actual.');
 };
 el('deshacer').onclick=()=>{
   const modo=hojas.abierta,anterior=previos[modo];
